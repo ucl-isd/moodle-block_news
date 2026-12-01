@@ -61,5 +61,29 @@ function xmldb_block_news_upgrade($oldversion) {
         }
         upgrade_block_savepoint(true, 2023111000, 'news');
     }
+
+    if ($oldversion < 2026120100) {
+        $slots = [];
+        for ($i = 1; $i <= 3; $i++) {
+            $date = clean_param(get_config('block_news', "date{$i}"), PARAM_TEXT);
+            $slots[$date . '-' . $i] = $i;
+        }
+        krsort($slots);
+        $order = 1;
+        foreach ($slots as $slot) {
+            if (get_config('block_news', "order{$slot}") === false) {
+                set_config("order{$slot}", $order, 'block_news');
+            }
+            $order++;
+        }
+        upgrade_block_savepoint(true, 2026120100, 'news');
+    }
+
+    if ($oldversion < 2026120101) {
+        for ($i = 1; $i <= 3; $i++) {
+            unset_config("date{$i}", 'block_news');
+        }
+        upgrade_block_savepoint(true, 2026120101, 'news');
+    }
     return true;
 }
