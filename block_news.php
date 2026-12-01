@@ -93,11 +93,11 @@ class block_news extends block_base {
 
         for ($i = 1; $i < 4; $i++) {
             $news = new stdClass();
-            $news->title = get_config('block_news', 'title'.$i);
-            $news->description = get_config('block_news', 'description'.$i);
-            $news->link = get_config('block_news', 'link'.$i);
-            $news->image = get_config('block_news', 'image'.$i);
-            $news->date = get_config('block_news', 'date'.$i);
+            $news->title = format_string(get_config('block_news', "title{$i}"));
+            $news->description = format_text(get_config('block_news', "description{$i}"), FORMAT_HTML);
+            $news->link = clean_param(get_config('block_news', "link{$i}"), PARAM_URL);
+            $news->image = clean_param(get_config('block_news', "image{$i}"), PARAM_PATH);
+            $news->date = clean_param(get_config('block_news', "date{$i}"), PARAM_TEXT);
 
             // Get the Moodle URL for the image file.
             if (!empty($news->image)) {
