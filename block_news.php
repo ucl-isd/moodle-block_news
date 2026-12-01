@@ -22,7 +22,6 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class block_news extends block_base {
-
     /**
      * Initialises the block.
      *
@@ -120,8 +119,7 @@ class block_news extends block_base {
                 }
                 // Make a temp key value array to sort.
                 // NOTE - index added to make keys unique.
-                $template->tempnews[$news->date.'-'.$i] = $news;
-
+                $template->tempnews[$news->date . '-' . $i] = $news;
             }
         }
 

@@ -28,7 +28,6 @@ use block_news\admin_setting_date;
 
 if ($hassiteconfig) {
     if ($ADMIN->fulltree) {
-
         $default = '';
 
         // Add 3 slots for news.

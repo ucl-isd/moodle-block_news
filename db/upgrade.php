@@ -33,7 +33,7 @@ function xmldb_block_news_upgrade($oldversion) {
     if ($oldversion < 2023111000) {
         // Use any news image URL and transform it into a Moodle file.
         for ($i = 1; $i < 4; $i++) {
-            $image = get_config('block_news', 'image'.$i);
+            $image = get_config('block_news', 'image' . $i);
             if (isset($image) && filter_var($image, FILTER_VALIDATE_URL)) {
                 $contextid = 1; // Forcing system context to match settings context.
                 $component = 'block_news';
@@ -56,7 +56,7 @@ function xmldb_block_news_upgrade($oldversion) {
                     // Only add the file if it does not already exist. Should not be the case, but check anyway.
                     $fs->create_file_from_url($fileinfo, $image);
                 }
-                set_config( 'image'.$i, $filepath.$filename, 'block_news');
+                set_config('image' . $i, $filepath . $filename, 'block_news');
             }
         }
         upgrade_block_savepoint(true, 2023111000, 'news');

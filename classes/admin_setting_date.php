@@ -24,7 +24,6 @@ namespace block_news;
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class admin_setting_date extends \admin_setting_configtext {
-
     /**
      * Config url constructor
      *
@@ -45,17 +44,24 @@ class admin_setting_date extends \admin_setting_configtext {
      * @param string $query
      * @return string HMTL field
      */
-    public function output_html($data, $query=''): string {
+    public function output_html($data, $query = ''): string {
         $default = $this->get_defaultsetting();
 
-        return format_admin_setting($this, $this->visiblename,
-                    '<div class="form-text defaultsnext">
+        return format_admin_setting(
+            $this,
+            $this->visiblename,
+            '<div class="form-text defaultsnext">
                     <input type="date"
-                    id="'.$this->get_id().'"
+                    id="' . $this->get_id() . '"
                     class="form-control"
                     size="10"
-                    name="'.$this->get_full_name().'"
-                    value="'.s($data).'" /></div>',
-                    $this->description, true, '', $default, $query);
+                    name="' . $this->get_full_name() . '"
+                    value="' . s($data) . '" /></div>',
+            $this->description,
+            true,
+            '',
+            $default,
+            $query
+        );
     }
 }
