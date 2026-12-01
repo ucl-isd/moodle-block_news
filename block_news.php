@@ -67,8 +67,13 @@ class block_news extends block_base {
             return $this->content;
         }
 
-        if ($itemcount > 1) {
+        if ($itemcount === 3) {
             $template->nav = true;
+            foreach ($template->news as $index => $news) {
+                $news->position = $index + 1;
+                $news->previous = ($index + $itemcount - 1) % $itemcount + 1;
+                $news->next = ($index + 1) % $itemcount + 1;
+            }
         }
 
         // Render from template.
@@ -132,9 +137,6 @@ class block_news extends block_base {
         foreach ($template->tempnews as $news) {
             $template->news[] = $news;
         }
-
-        // Set first element as active for carousel version.
-        $template->news[0]->active = true;
 
         return  $template->news;
     }
