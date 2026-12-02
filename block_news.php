@@ -22,7 +22,6 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class block_news extends block_base {
-
     /**
      * Initialises the block.
      *
@@ -67,8 +66,13 @@ class block_news extends block_base {
             return $this->content;
         }
 
-        if ($itemcount > 1) {
+        if ($itemcount === 3) {
             $template->nav = true;
+            foreach ($template->news as $index => $news) {
+                $news->position = $index + 1;
+                $news->previous = ($index + $itemcount - 1) % $itemcount + 1;
+                $news->next = ($index + 1) % $itemcount + 1;
+            }
         }
 
         // Render from template.
@@ -83,21 +87,19 @@ class block_news extends block_base {
      * @return array news items.
      */
     public function fetch_news(): array {
-        // Template data for mustache.
-        $template = new stdClass();
+        $items = [];
 
         // Get news items.
         $contextid = $this->context->id;
         $component = "block_news";
         $filearea = "block_news";
 
-        for ($i = 1; $i < 4; $i++) {
+        foreach (\block_news\display_order::slots() as $i) {
             $news = new stdClass();
             $news->title = format_string(get_config('block_news', "title{$i}"));
             $news->description = format_text(get_config('block_news', "description{$i}"), FORMAT_HTML);
             $news->link = clean_param(get_config('block_news', "link{$i}"), PARAM_URL);
             $news->image = clean_param(get_config('block_news', "image{$i}"), PARAM_PATH);
-            $news->date = clean_param(get_config('block_news', "date{$i}"), PARAM_TEXT);
 
             // Get the Moodle URL for the image file.
             if (!empty($news->image)) {
@@ -109,34 +111,11 @@ class block_news extends block_base {
 
             // Check news is populated.
             if ($news->title && $news->link) {
-                // Format the date for display.
-                if ($news->date) {
-                    $news->displaydate = date_format(date_create($news->date), "jS M Y");
-                }
-                // Make a temp key value array to sort.
-                // NOTE - index added to make keys unique.
-                $template->tempnews[$news->date.'-'.$i] = $news;
-
+                $items[] = $news;
             }
         }
 
-        // Return if no news.
-        if (!isset($template->tempnews)) {
-            return [];
-        }
-
-        // Sort news items by date for output.
-        krsort($template->tempnews);
-
-        // Add sorted array to template.
-        foreach ($template->tempnews as $news) {
-            $template->news[] = $news;
-        }
-
-        // Set first element as active for carousel version.
-        $template->news[0]->active = true;
-
-        return  $template->news;
+        return $items;
     }
 
     /**

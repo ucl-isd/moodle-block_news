@@ -40,7 +40,9 @@ function block_news_pluginfile(
     $context,
     $filearea,
     $args,
-    $forcedownload, $options = []) {
+    $forcedownload,
+    $options = []
+) {
 
     // Check the contextlevel.
     if ($context->contextlevel != CONTEXT_BLOCK) {

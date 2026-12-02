@@ -10,6 +10,8 @@ Feature: Show news
       | news      | System       | 1          | site-index      | side-pre      |
     And the following config values are set as admin:
       | config                  | value                  | plugin     |
+      | enablemyhome            | 1                      |            |
+      | forcelogin              | 0                      |            |
       | title1                  | News Title One         | block_news |
       | description1            | News Description One   | block_news |
       | link1                   | https://apple.com      | block_news |

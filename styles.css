@@ -1,0 +1,165 @@
+/* Swap display between carousel and grid. */
+#block-news-container {
+    /* stylelint-disable-next-line csstree/validator -- Container queries are not yet supported by the validator. */
+    container-type: inline-size;
+    /* stylelint-disable-next-line csstree/validator -- Container queries are not yet supported by the validator. */
+    container-name: blocknewscontainer;
+}
+
+/* stylelint-disable-next-line csstree/validator -- Container queries are not yet supported by the validator. */
+@container blocknewscontainer (max-width: 700px) {
+    #block-news-row {
+        display: none;
+    }
+    #block-news-carousel {
+        display: block;
+    }
+}
+
+/* stylelint-disable-next-line csstree/validator -- Container queries are not yet supported by the validator. */
+@container blocknewscontainer (min-width: 700px) {
+    #block-news-row {
+        display: flex;
+    }
+    #block-news-carousel {
+        display: none;
+    }
+}
+
+@keyframes block-news-rotation {
+    0% {
+        opacity: 0;
+        transform: scale(.97);
+        visibility: visible;
+    }
+    3.333333%,
+    30% {
+        opacity: 1;
+        transform: scale(1);
+        visibility: visible;
+    }
+    33.333333%,
+    100% {
+        opacity: 0;
+        transform: scale(.97);
+        visibility: hidden;
+    }
+}
+
+#block-news-container {
+    .block-news-navigation {
+        display: flex;
+    }
+
+    .block-news-control,
+    .block-news-play {
+        display: none;
+    }
+
+    .block-news-controls {
+        display: grid;
+    }
+
+    .block-news-control {
+        grid-area: 1 / 1;
+    }
+
+    #block-news-carousel:has(#block-news-auto) {
+        .block-news-slides {
+            display: grid;
+        }
+
+        .block-news-slide {
+            display: none;
+            grid-area: 1 / 1;
+        }
+
+        &:has(#block-news-auto:checked) {
+            .block-news-slide {
+                display: block;
+            }
+
+            .block-news-control {
+                display: flex;
+                /* Keep controls steady while their visibility follows the slides. */
+                opacity: 1 !important; /* stylelint-disable-line declaration-no-important */
+                transform: none !important; /* stylelint-disable-line declaration-no-important */
+            }
+
+            .block-news-slide,
+            .block-news-control {
+                animation: block-news-rotation 15s ease-in-out infinite;
+            }
+
+            .block-news-slide:nth-child(2),
+            .block-news-control:nth-child(2) {
+                animation-delay: -10s;
+            }
+
+            .block-news-slide:nth-child(3),
+            .block-news-control:nth-child(3) {
+                animation-delay: -5s;
+            }
+
+            &:has(.block-news-slides:hover),
+            &:has(.block-news-slides:focus-within) {
+                .block-news-slide,
+                .block-news-control {
+                    animation-play-state: paused;
+                }
+
+                .block-news-slide {
+                    /* Override animated values while leaving hidden slides hidden. */
+                    opacity: 1 !important; /* stylelint-disable-line declaration-no-important */
+                    transform: none !important; /* stylelint-disable-line declaration-no-important */
+                }
+            }
+        }
+
+        &:not(:has(#block-news-auto:checked)) {
+            .block-news-pause {
+                display: none;
+            }
+            .block-news-play {
+                display: inline-block;
+            }
+
+            .block-news-slide {
+                display: block;
+                visibility: hidden;
+                opacity: 0;
+                transform: scale(.97);
+                pointer-events: none;
+                transition: opacity .5s ease-in-out, transform .5s ease-in-out, visibility 0s .5s;
+            }
+        }
+
+        &:has(#block-news-choice-1:checked) .block-news-slide:nth-child(1),
+        &:has(#block-news-choice-2:checked) .block-news-slide:nth-child(2),
+        &:has(#block-news-choice-3:checked) .block-news-slide:nth-child(3) {
+            visibility: visible;
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+            transition-delay: 0s;
+        }
+
+        &:has(#block-news-choice-1:checked) {
+            .block-news-control:nth-child(1) {
+                display: flex;
+            }
+        }
+
+        &:has(#block-news-choice-2:checked) {
+            .block-news-control:nth-child(2) {
+                display: flex;
+            }
+        }
+
+        &:has(#block-news-choice-3:checked) {
+            .block-news-control:nth-child(3) {
+                display: flex;
+            }
+        }
+    }
+}

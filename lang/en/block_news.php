@@ -22,19 +22,23 @@
  * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-$string['pluginname'] = 'News';
-$string['news:addinstance'] = 'Add News block';
-$string['news:myaddinstance'] = 'Add News block';
-$string['privacy:metadata'] = 'News does not store any personal data.';
-
+$string['automatic'] = 'Automatic';
 $string['blocktitle'] = 'News block title';
+$string['choosenews'] = 'Choose news';
 $string['configurenews'] = "Edit global news items";
-$string['newsitem'] = 'News post';
-$string['title'] = 'Title';
-$string['date'] = 'Post date';
-$string['date_help'] = 'Post date sets the order of display, not the date it becomes visible.';
-$string['image'] = 'Image';
-$string['image_help'] = 'Images of 140px height and 325px width work best. Images will vary in size to fit different screen sizes.';
 $string['description'] = 'Description';
 $string['description_help'] = 'Short text, no more that 140 characters.';
+$string['displayorder'] = 'Display order';
+$string['displayorder_help'] = 'Choose a position to move this item. Other items will move accordingly.';
+$string['image'] = 'Image';
+$string['image_help'] = 'Images of 140px height and 325px width work best. Images will vary in size to fit different screen sizes.';
 $string['link'] = 'Link (href)';
+$string['news:addinstance'] = 'Add News block';
+$string['news:myaddinstance'] = 'Add News block';
+$string['newsposition'] = 'News item {$a}';
+$string['pause'] = 'Pause';
+$string['play'] = 'Play';
+$string['pluginname'] = 'News';
+$string['privacy:metadata'] = 'News does not store any personal data.';
+
+$string['title'] = 'Title';

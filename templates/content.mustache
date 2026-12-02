@@ -27,95 +27,88 @@
             "link": "https://moodle.com/",
             "title": "News time!",
             "description": "This is the news description",
-            "active": 1
+            "position": 1,
+            "previous": 3,
+            "next": 2
          },
          {
             "image": "https://moodle.com/wp-content/uploads/2022/03/our-community-1.svg",
             "link": "https://moodle.com/",
             "title": "News time!",
             "description": "This is the news description",
-            "active": 0
+            "position": 2,
+            "previous": 1,
+            "next": 3
+         },
+         {
+            "image": "https://moodle.com/wp-content/uploads/2022/03/our-community-1.svg",
+            "link": "https://moodle.com/",
+            "title": "News time!",
+            "description": "This is the news description",
+            "position": 3,
+            "previous": 2,
+            "next": 1
          }
-        ]
+        ],
+        "nav": true
     }
 }}
 
 <div id="block-news-container">
     <!-- Grid version. -->
     <div id="block-news-row" class="row">
-    {{#news}}
-        <div class="col-4">
-            {{> block_news/newsitem }}
-        </div>
-    {{/news}}
-    </div>
-
-    <!-- Carosel version. -->
-    <div id="block-news-carousel" class="carousel slide" data-ride="carousel">
-
-        {{#nav}}
-            <a href="#block-news-carousel" role="button" data-slide="next"
-            class="btn btn-outline-dark btn-carousel rounded-circle text-dark"
-            style="position: absolute; top: 90px; right: -1rem; z-index:999">
-                <i class="fa fa-chevron-right" aria-hidden="true"></i>
-                <span class="sr-only">{{#str}} next {{/str}}</span>
-            </a>
-
-            <a href="#block-news-carousel" role="button" data-slide="prev"
-            class="btn btn-outline-dark btn-carousel rounded-circle text-dark"
-            style="position: absolute; top: 90px; left: -1rem; z-index:999">
-                <i class="fa fa-chevron-left" aria-hidden="true"></i>
-                <span class="sr-only">{{#str}} previous {{/str}}</span>
-            </a>
-        {{/nav}}
-
-        <div class="carousel-inner" role="tabpanel">
         {{#news}}
-            <div class="carousel-item {{#active}} active {{/active}}">
-            {{> block_news/newsitem }}
+            <div class="col-4">
+                {{> block_news/newsitem }}
             </div>
         {{/news}}
+    </div>
+
+    <!-- Carousel version. -->
+    <div id="block-news-carousel" class="position-relative" role="region"
+         aria-label="{{#str}} pluginname, block_news {{/str}}">
+        <ul class="block-news-slides list-unstyled m-0 p-3" role="list">
+            {{#news}}
+                <li class="block-news-slide">
+                    {{> block_news/newsitem }}
+                </li>
+            {{/news}}
+        </ul>
+        {{#nav}}
+        <div class="block-news-navigation d-flex flex-column align-items-end gap-2">
+            <fieldset class="block-news-choices visually-hidden">
+                <legend>{{#str}} choosenews, block_news {{/str}}</legend>
+                <input type="radio" name="block-news-choice" id="block-news-auto" checked>
+                <label for="block-news-auto">{{#str}} automatic, block_news {{/str}}</label>
+                {{#news}}
+                    <input type="radio" name="block-news-choice" id="block-news-choice-{{position}}">
+                    <label for="block-news-choice-{{position}}">
+                        {{#str}} newsposition, block_news, {{position}} {{/str}}
+                        <span aria-hidden="true">{{position}}</span>
+                    </label>
+                {{/news}}
+            </fieldset>
+            <div class="block-news-controls">
+                {{#news}}
+                    <div class="block-news-control gap-2">
+                        <label for="block-news-choice-{{previous}}" class="btn btn-link" title="{{#str}} previous {{/str}}">
+                            <i class="fa fa-chevron-left" aria-hidden="true"></i>
+                        </label>
+                        <label for="block-news-choice-{{position}}" class="block-news-pause btn btn-link"
+                               title="{{#str}} pause, block_news {{/str}}">
+                            <i class="fa fa-pause" aria-hidden="true"></i>
+                        </label>
+                        <label for="block-news-auto" class="block-news-play btn btn-link"
+                               title="{{#str}} play, block_news {{/str}}">
+                            <i class="fa fa-play" aria-hidden="true"></i>
+                        </label>
+                        <label for="block-news-choice-{{next}}" class="btn btn-link" title="{{#str}} next {{/str}}">
+                            <i class="fa fa-chevron-right" aria-hidden="true"></i>
+                        </label>
+                    </div>
+                {{/news}}
+            </div>
         </div>
-
-
+        {{/nav}}
     </div>
 </div>
-
-<!-- We use an inline style tag because moodle cannot process @ symbol in css files. -->
-<style>
-/* Swap display between carousel and grid. */
-#block-news-container {
-    container-type: inline-size;
-    container-name: blocknewscontainer;
-}
-
-@container blocknewscontainer (max-width: 700px) {
-    #block-news-row  {
-        display: none;
-    }
-    #block-news-carousel {
-        display: block;
-    }
-}
-@container blocknewscontainer (min-width: 700px) {
-    #block-news-row  {
-        display: flex;
-    }
-    #block-news-carousel {
-        display: none;
-    }
-}
-
-#block-news-container .btn-carousel {
-    background-color: white;
-}
-
-#block-news-container .carousel-item .block-news-item {
-    transition: all .5s ease-in-out;
-    transform: scale(.9);
-}
-
-#block-news-container .carousel-item.active .block-news-item {
-    transform: scale(1);
-}
-</style>

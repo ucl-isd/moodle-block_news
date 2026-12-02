@@ -30,15 +30,15 @@
 
 <div class="block-news-item position-relative">
 
-    <div class="block-news-item-image mb-3"
-         style="background-image: url('{{image}}');
-                height: 140px;
-                background-size: cover;
-                background-position: center;">
+    <div class="position-relative overflow-hidden mb-3" style="height: 140px;">
+        <div class="block-news-item-image h-100"
+             style="background-image: url('{{image}}');
+                    background-size: cover;
+                    background-position: center;"></div>
 
         {{! UCL arrow. }}
-        <div class="text-right pt-3">
-            <div class="block-news-hover-arrow transition inline bg-yellow p-3">
+        <div class="position-absolute top-0 end-0">
+            <div class="block-news-hover-arrow d-inline-block p-3">
                 <i class="fa fa-arrow-right" aria-hidden="true"></i>
             </div>
         </div>

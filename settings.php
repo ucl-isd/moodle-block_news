@@ -24,29 +24,33 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-use block_news\admin_setting_date;
-
 if ($hassiteconfig) {
     if ($ADMIN->fulltree) {
-
         $default = '';
+        $inputsize = 95;
 
         // Add 3 slots for news.
-        for ($i = 1; $i < 4; $i++) {
+        foreach (\block_news\display_order::slots() as $position => $i) {
             // Heading.
             $setting = new admin_setting_heading(
                 "h{$i}",
-                get_string('newsitem', 'block_news'),
+                get_string('newsposition', 'block_news', $position + 1),
                 '',
             );
             $settings->add($setting);
 
-            // Date.
-            $setting = new admin_setting_date(
-                "block_news/date{$i}",
-                get_string('date', 'block_news'),
-                get_string('date_help', 'block_news'),
+            // Display order.
+            $setting = new \block_news\admin_setting_order($i, $position + 1);
+            $settings->add($setting);
+
+            // Link.
+            $setting = new admin_setting_configtext(
+                "block_news/link{$i}",
+                get_string('link', 'block_news'),
+                '',
                 $default,
+                PARAM_URL,
+                $inputsize,
             );
             $settings->add($setting);
 
@@ -57,6 +61,19 @@ if ($hassiteconfig) {
                 '',
                 $default,
                 PARAM_TEXT,
+                $inputsize,
+            );
+            $settings->add($setting);
+
+            // Description.
+            $setting = new admin_setting_configtextarea(
+                "block_news/description{$i}",
+                get_string('description', 'block_news'),
+                get_string('description_help', 'block_news'),
+                $default,
+                PARAM_TEXT,
+                $inputsize,
+                4,
             );
             $settings->add($setting);
 
@@ -67,26 +84,6 @@ if ($hassiteconfig) {
                 get_string('image_help', 'block_news'),
                 'block_news',
                 $i,
-            );
-            $settings->add($setting);
-
-            // Description.
-            $setting = new admin_setting_configtext(
-                "block_news/description{$i}",
-                get_string('description', 'block_news'),
-                get_string('description_help', 'block_news'),
-                $default,
-                PARAM_TEXT,
-            );
-            $settings->add($setting);
-
-            // Link.
-            $setting = new admin_setting_configtext(
-                "block_news/link{$i}",
-                get_string('link', 'block_news'),
-                '',
-                $default,
-                PARAM_URL,
             );
             $settings->add($setting);
         }
